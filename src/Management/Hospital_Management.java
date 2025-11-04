@@ -2,6 +2,7 @@ package Management;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+
 public class Hospital_Management {
     static Scanner sc = new Scanner(System.in);
     static ArrayList<Patient> patients = new ArrayList<>();
@@ -15,18 +16,23 @@ public class Hospital_Management {
             System.out.println("3. View Patients");
             System.out.println("4. View Doctors");
             System.out.println("5. Search Patient");
-            System.out.println("6. Exit");
+            System.out.println("6. Assign Doctor to Patient");
+            System.out.println("7. Exit");
             System.out.print("Enter your choice: ");
             int choice = sc.nextInt();
 
             switch (choice) {
-                case 1: addPatient(); break;
-                case 2: addDoctor(); break;
-                case 3: viewPatients(); break;
-                case 4: viewDoctors(); break;
-                case 5: searchPatient(); break;
-                case 6: System.out.println("Thank you! Exiting..."); return;
-                default: System.out.println("Invalid choice! Try again.");
+                case 1 -> addPatient();
+                case 2 -> addDoctor();
+                case 3 -> viewPatients();
+                case 4 -> viewDoctors();
+                case 5 -> searchPatient();
+                case 6 -> assignDoctorToPatient();
+                case 7 -> {
+                    System.out.println("Thank you! Exiting...");
+                    return;
+                }
+                default -> System.out.println("Invalid choice! Try again.");
             }
         }
     }
@@ -67,7 +73,6 @@ public class Hospital_Management {
             System.out.println("No patient records found.");
         } else {
             for (Patient p : patients)
-
                 p.display();
         }
     }
@@ -77,7 +82,6 @@ public class Hospital_Management {
             System.out.println("No doctor records found.");
         } else {
             for (Doctor d : doctors)
-
                 d.display();
         }
     }
@@ -92,5 +96,42 @@ public class Hospital_Management {
             }
         }
         System.out.println("❌ Patient not found!");
+    }
+
+    static void assignDoctorToPatient() {
+        System.out.print("Enter Patient ID: ");
+        int patientId = sc.nextInt();
+        Patient selectedPatient = null;
+
+        for (Patient p : patients) {
+            if (p.id == patientId) {
+                selectedPatient = p;
+                break;
+            }
+        }
+
+        if (selectedPatient == null) {
+            System.out.println("❌ Patient not found!");
+            return;
+        }
+
+        System.out.print("Enter Doctor ID: ");
+        int doctorId = sc.nextInt();
+        Doctor selectedDoctor = null;
+
+        for (Doctor d : doctors) {
+            if (d.id == doctorId) {
+                selectedDoctor = d;
+                break;
+            }
+        }
+
+        if (selectedDoctor == null) {
+            System.out.println("❌ Doctor not found!");
+            return;
+        }
+
+        selectedPatient.assignedDoctor = selectedDoctor;
+        System.out.println("✅ Doctor " + selectedDoctor.name + " assigned to patient " + selectedPatient.name + " successfully!");
     }
 }
